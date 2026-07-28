@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <!-- i && em && dfn  -->
+
+      <!-- <br />
+      <dfn>Lorem ipsum dolor sit .</dfn>
+      <br />
+      <i>Lorem ipsum dolor sit .</i>
+      <br />
+      <em>Lorem ipsum dolor sit .</em>
+      <br /> -->
+
+      <!-- strong && small -->
+
+      <!-- <strong>Lorem <small>ipsum</small> dolor sit .</strong>
+      <br />
+      <small>Lorem ipsum dolor sit .</small> -->
+
+      <!-- sub && sup  -->
+
+      <!-- <p>H<sub>2</sub>O</p>
+      <p>H<sup>2</sup>O</p> -->
+
+      <!-- pre  -->
+
+      <!-- <pre>
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+Consectetur est nam qui rerum sunt saepe id assumenda provident,
+eaque pariatur.
+       </pre> -->
+
+      <!-- progress and meter -->
+
+      <!-- <div>
+        <p>
+          ali :
+          <progress value="30" max="100" id="myprogress"></progress>
+        </p>
+        <button onclick="updateProgress()">Update Progress</button>
+        <button onclick="defaultProgress()">Default Progress</button>
+      </div>
+      <div>
+        <p>
+          mohamed :
+          <meter
+            min="0"
+            max="100"
+            low="30"
+            high="90"
+            optimum="100"
+            value="30"
+            id="myMeter"
+          ></meter>
+        </p>
+        <button onclick="updateMeter()">Update Meter</button>
+        <button onclick="defaultMeter()">Default Meter</button>
+      </div>-->
+
+        <!-- template -->
+      <div>
+        <button onclick="addNewStudent()">إضافة طالب جديد </button>
+
+        <div id="studentsContainer"></div>
+
+        <template id="studentTemplate">
+          <div
+            style="
+              background-color: #f0f0f0;
+              padding: 10px;
+              margin: 5px;
+              border-radius: 5px;
+            "
+          >
+            <h3 dir="rtl">اسم الطالب: <span class="student-name"></span></h3>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- progress and meter js  -->
+    <!-- <script>
+      const progressBar = document.getElementById("myprogress");
+      const myMeter = document.getElementById("myMeter");
+
+      function updateProgress() {
+        progressBar.value = Math.min(progressBar.value + 10, 100);
+      }
+
+      function defaultProgress() {
+        progressBar.value = 30;
+      }
+      function updateMeter() {
+        myMeter.value = Math.min(myMeter.value + 5, 100);
+      }
+
+      function defaultMeter() {
+        myMeter.value = 30;
+      }
+    </script> -->
+  
+    <!-- template js  -->
+     <script>
+        const studentsContainer = document.getElementById("studentsContainer");
+        const studentTemplate = document.getElementById("studentTemplate");
+    
+        function addNewStudent() {
+            const studentName = prompt("أدخل اسم الطالب:");
+            if (studentName) {
+            const studentClone = studentTemplate.content.cloneNode(true);
+            studentClone.querySelector(".student-name").textContent = studentName;
+            studentsContainer.appendChild(studentClone);
+            }
+        }
+     </script>
+</body>
+</html>
